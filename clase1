@@ -1,0 +1,98 @@
+
+f :: Integer -> Integer
+f n | n == 1 = 8
+    | n == 4 = 131
+    | n == 16 = 16
+
+g :: Integer -> Integer
+g n | n == 8 = 16
+    | n == 16 = 4
+    | n == 131 = 1
+
+--fog :: Integer -> Integer
+--fog n | n == 8 = 16
+--      | n == 16 = 131
+--      | n == 131 = 8
+
+h :: Integer -> Integer 
+h n = f (g n)
+
+--gof :: Integer -> Integer
+--gof n | n == 1 = 16
+--      | n == 4 = 1
+--      | n == 16 = 16
+
+k :: Integer -> Integer
+k n = g (f n)
+
+absoluto :: Int -> Int
+absoluto n | n >= 0 = n
+           | n < 0 = n * (-1)
+
+maximoabsoluto :: Int -> Int -> Int
+maximoabsoluto n m | absoluto n > absoluto m = absoluto n
+                   | absoluto n < absoluto m = absoluto m
+
+--maximo3 :: Integer -> Integer -> Integer -> Integer
+--maximo3 a b c | a > b && a > c = a
+--              | b > a && b > c = b
+--              | c > a && c > b = c
+
+maximo3 :: Int -> Int -> Int -> Int
+maximo3 x y z | x >= y && x >= z = x
+              | y >= x && y >= z = y
+              | otherwise = z
+
+-- pattern matching
+
+algunoEs0 :: Float -> Float -> Bool
+algunoEs0 x y | x == 0 || y == 0 = True
+              | x /= 0 && y /= 0 = False
+
+-- sin pattern matching
+
+algunoEs0dos :: Float -> Float -> Bool
+algunoEs0dos x y = x == 0 || y == 0
+
+-- pattern matching
+
+ambosSon0 :: Float -> Float -> Bool
+ambosSon0 x y | x == 0 && y == 0 = True
+              | x /= 0 || y /= 0 = False
+
+-- sin pattern matching
+
+ambosSon0dos :: Float -> Float -> Bool
+ambosSon0dos x y = x == 0 && y == 0 
+
+mismoIntervalo :: Float -> Float -> Bool
+mismoIntervalo x y | x <= 3 && y <= 3 = True
+                   | 3 < x && x <= 7 && 3 < y && y <= 7 = True
+                   | x > 7 && y > 7 = True
+                   | otherwise = False
+
+sumaDistintos :: Int -> Int -> Int -> Int
+sumaDistintos a b c | a /= b && a /= c && b /= c = a + b + c
+                    | a == b || a == c =  b + c
+                    | b == a || b == c =  a + c
+                    | c == a || c == b = a + b 
+
+esMultiploDe :: Int -> Int -> Bool 
+esMultiploDe x y = mod x y == 0 
+
+digitoUnidades :: Int -> Int
+digitoUnidades x | (absoluto x) < 10 = x
+                 | (absoluto x) > 10 = mod x 10
+
+digitoDecenas :: Int -> Int
+digitoDecenas x = mod (div (absoluto x) 10 ) 10
+
+digitoDecenas2 x = div (mod (absoluto x) 100 ) 10
+
+estanRelacionados :: Int -> Int -> Bool
+estanRelacionados a b |  
+
+todoMenor :: (Float, Float) -> (Float, Float) -> Bool
+todoMenor (x, y) (a, b)| x < y && a < b = True
+                       | otherwise = False
+
