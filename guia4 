@@ -1,0 +1,42 @@
+fibonacci :: Integer -> Integer
+fibonacci n | n == 0 = 0
+            | n == 1 = 1
+            | otherwise = fibonacci (n - 1) + fibonacci (n - 2)
+
+parteEntera :: Float -> Integer 
+parteEntera x | 0 <= x && x < 1 = 0
+              | otherwise = 1 + parteEntera (x-1)
+
+--esDivisible :: Integer -> Integer -> Bool
+--esDivisible a b | 
+
+
+--sumaImpares :: Integer -> Integer 
+--sumaImpares n | n == 1 = 1
+--              | mod n 2 /= 0 = (n + 2) + sumaImpares n 
+--              | otherwise = sumaImpares (n - 1)
+
+medioFact :: Int -> Int 
+medioFact n | n == 0 = 1
+            | n > 0 = (n - (n - 2)) * (medioFact (div (n -1) 2))
+
+
+-- hecho en clase :
+iesimoDigito :: Int -> Int -> Int
+iesimoDigito n 1 = div n (10^((cantidadDigitos n)-1))
+iesimoDigito n i = iesimoDigito sacarPrimerDigito (i -1)
+         where primerDigito = div n (10^((cantidadDigitos n)-1))
+               sacarPrimerDigito = mod n (10^((cantidadDigitos n)-1))
+
+cantidadDigitos :: Int -> Int
+cantidadDigitos n | n < 10 = 1
+                  | otherwise = cantidadDigitos (div n 10) + 1
+
+esCapicua :: Int -> Bool
+esCapicua x | x < 10 = True
+            | x < 100 = iesimoDigito x 1 == iesimoDigito x 2 
+            | otherwise = iesimoDigito x 1 == ultimoDigito && esCapicua (sacarPrimeroYultimo x)
+            where ultimoDigito = mod x 10
+                  sacarPrimeroYultimo = div (mod x (10^((cantidadDigitos x) - 1 )))
+
+-- sacar primer dgito : mod n 10 ^ ((cantidad de digitos n ) - 1)
