@@ -1,26 +1,49 @@
+--1
 fibonacci :: Integer -> Integer
 fibonacci n | n == 0 = 0
             | n == 1 = 1
             | otherwise = fibonacci (n - 1) + fibonacci (n - 2)
 
+--2
 parteEntera :: Float -> Integer 
 parteEntera x | 0 <= x && x < 1 = 0
               | otherwise = 1 + parteEntera (x-1)
 
---esDivisible :: Integer -> Integer -> Bool
---esDivisible a b | 
+--3
+esDivisible :: Integer -> Integer -> Bool
+esDivisible a b | b == a = True
+                | b > a = False
+                | otherwise = esDivisible (a - b) b
 
+--4
+sumaImpares :: Integer -> Integer 
+sumaImpares 1 = 1
+sumaImpares n = sumaImpares (n - 1) + impar (n)
 
---sumaImpares :: Integer -> Integer 
---sumaImpares n | n == 1 = 1
---              | mod n 2 /= 0 = (n + 2) + sumaImpares n 
---              | otherwise = sumaImpares (n - 1)
+impar :: Integer -> Integer
+impar 1 = 1
+impar n = impar (n - 1) + 2
 
-medioFact :: Int -> Int 
-medioFact n | n == 0 = 1
-            | n > 0 = (n - (n - 2)) * (medioFact (div (n -1) 2))
+--5
+medioFact :: Integer -> Integer 
+medioFact 0 = 1
+medioFact 1 = 1
+medioFact n = n * medioFact (n - 2)
 
+--6
+todosDigitosIguales :: Int -> Bool
+todosDigitosIguales n | n < 10 = True
+                      | (ultimoDigito n == segUltimoDigito n) = todosDigitosIguales (div n 10)
+                      | otherwise = False
 
+ultimoDigito :: Int -> Int
+ultimoDigito n | n < 10 = n
+               | otherwise = mod n 10
+
+segUltimoDigito :: Int -> Int 
+segUltimoDigito n = mod (div n 10) 10 
+
+--7
 -- hecho en clase :
 iesimoDigito :: Int -> Int -> Int
 iesimoDigito n 1 = div n (10^((cantidadDigitos n)-1))
@@ -32,6 +55,13 @@ cantidadDigitos :: Int -> Int
 cantidadDigitos n | n < 10 = 1
                   | otherwise = cantidadDigitos (div n 10) + 1
 
+--8
+sumaDigitos :: Int -> Int
+sumaDigitos n | n < 10 = 1
+              | otherwise = 1 + sumaDigitos (div n 10)
+
+--9
+--hecho en clase
 esCapicua :: Int -> Bool
 esCapicua x | x < 10 = True
             | x < 100 = iesimoDigito x 1 == iesimoDigito x 2 
@@ -40,3 +70,21 @@ esCapicua x | x < 10 = True
                   sacarPrimeroYultimo = div (mod x (10^((cantidadDigitos x) - 1 )))
 
 -- sacar primer dgito : mod n 10 ^ ((cantidad de digitos n ) - 1)
+
+--10
+f1 :: Int -> Int
+f1 n | n == 0 = 1
+     | otherwise = 2 ^ n + f1 (n-1)
+
+f2 :: Int -> Float -> Float
+f2 0 _ = 0
+f2 _ 0 = 0
+f2 n q =  q ^ n + f2 (n-1) q 
+
+f3 :: Int -> Float -> Float
+f3 0 _ = 0
+f3 n q = q ^ (2 * n) + (f3 (n - 1) q)
+
+--f4 :: Int -> Float -> Float
+--f4 0 _ = 0
+--f4 n q = q ^ (2 * n) + f4 (n - 1) q 
