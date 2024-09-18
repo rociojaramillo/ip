@@ -85,6 +85,111 @@ f3 :: Int -> Float -> Float
 f3 0 _ = 0
 f3 n q = q ^ (2 * n) + (f3 (n - 1) q)
 
---f4 :: Int -> Float -> Float
---f4 0 _ = 0
---f4 n q = q ^ (2 * n) + f4 (n - 1) q 
+f4 :: Int -> Float -> Float
+f4 0 _ = 0
+f4 n q | n/= 0 = q ^ n 
+       | otherwise = q ^ (2*n) + f4 (n-1) q 
+
+-- 11
+eAprox :: Integer -> Float
+eAprox n | n == 0 = 1
+         | otherwise = 1.0 / fromInteger (factorial n) + eAprox (n - 1)
+
+
+factorial :: Integer -> Integer
+factorial n | n == 0 = 1
+            | otherwise = n * factorial (n - 1)
+
+e :: Float
+e = eAprox 10
+
+--12
+
+raizde2aprox :: Integer -> Float
+raizde2aprox n | n == 1 = 1
+               | otherwise = an (n) - 1
+
+an :: Integer -> Float
+an 1 = 2
+an n = 2 + (1 / an (n-1))
+
+--13
+sumatoriaDoble :: Integer -> Integer -> Integer
+sumatoriaDoble 0 _ = 0
+sumatoriaDoble n m = sumatoriaSimple n m + sumatoriaDoble (n-1) m 
+
+sumatoriaSimple :: Integer -> Integer -> Integer
+sumatoriaSimple _ 0 = 0
+sumatoriaSimple i j = i ^ j + sumatoriaSimple i (j-1)
+
+--14
+sumaPotenciasUno :: Integer -> Integer -> Integer
+sumaPotenciasUno q 0 = 0
+sumaPotenciasUno q n = q ^ n + sumaPotenciasUno q (n - 1)
+
+sumaPotencias :: Integer -> Integer -> Integer -> Integer
+sumaPotencias 0 _ _ = 0
+sumaPotencias q n m = sumaPotenciasUno q m * sumaPotenciasUno q n
+
+-- 15
+
+sumaRacionales :: Integer -> Integer -> Float
+sumaRacionales 0 _ = 0
+sumaRacionales p q = sumaRacionalesprimera p q + sumaRacionales (p-1) q
+
+sumaRacionalesprimera :: Integer -> Integer -> Float
+sumaRacionalesprimera _ 0 = 0
+sumaRacionalesprimera p q = fromInteger p / fromInteger q + sumaRacionalesprimera p (q-1)
+
+-- 16
+--a
+menorDivisorAux::Integer->Integer->Integer
+menorDivisorAux a i  | mod a i == 0 =i
+                     | otherwise = menorDivisorAux a (i+1)
+
+menorDivisor::Integer->Integer
+menorDivisor n = menorDivisorAux n 2
+--La recursion de menorDivisorAux arranca en 2 y
+--va subiendo hasta encontrar el primer múltiplo
+--b
+esPrimo::Integer->Bool
+esPrimo n = n == menorDivisor n
+--c
+--Algoritmo de Euclides
+
+mcd :: Integer -> Integer -> Integer
+mcd a 0 = a
+mcd a b = mcd b (rem a b)
+
+--rem devuelve un resto con el mismo signo que el dividendo (primer argumento).
+--mod devuelve un resto con el mismo signo que el divisor (segundo argumento)
+
+sonCoprimos::Integer->Integer->Bool
+sonCoprimos n m = mcd n m == 1
+
+-- d
+nesimoPrimo :: Integer -> Integer
+nesimoPrimo 1 = 2
+nesimoPrimo n = siguientePrimo (nesimoPrimo (n-1))
+
+siguientePrimo :: Integer -> Integer
+siguientePrimo n | esPrimo (n+1) = n+1
+                 | otherwise = siguientePrimo (n+1)
+
+--17
+esFibonacciAux::Integer->Integer->Integer->Bool
+esFibonacciAux n fibAnterior fib
+    | fib == n = True
+    | fib > n = False
+    | otherwise = esFibonacciAux n fib (fib+fibAnterior)
+-- Esto pues en la siguiente iteracion fibAnterior es fib,
+--y fib es (fib+fibAnterior) por def de Fibonacci
+
+esFibonacci :: Integer->Bool
+esFibonacci n = esFibonacciAux n 0 1
+--Con 0 y 1 arranco la secuencia de Fibonacci.
+--Prendo la chispa de la recursion
+
+--18
+--mayorDigitoPar::Integer->Integer
+--mayorDigitoPar n |
