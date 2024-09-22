@@ -1,4 +1,3 @@
-
 --1 1. longitud :: [t] -> Integer, que dada una lista devuelve su cantidad de elementos.
 longitud :: [t] -> Integer
 longitud [x] = 0
