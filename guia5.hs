@@ -143,3 +143,19 @@ multiplosDeN num (x:xs) | esMUltiploDe num x = x : multiplosDeN num xs
 
 esMUltiploDe :: Int -> Int -> Bool
 esMUltiploDe x y = mod x y == 0 
+
+
+--3 j Mal, tendrìa que ordenar al reves 
+ordenar :: [Int] -> [Int] 
+ordenar [x] = [x]
+ordenar (x:xs) = maximo (x:xs) : ordenar (quitar (maximo (x:xs)) (x:xs))
+
+maximo :: [Int] -> Int
+maximo [x] = x
+maximo (x:y:xs) | x > y = maximo (x:xs)
+                | otherwise = maximo (y:xs)
+
+quitar :: (Eq t) => t -> [t]-> [t]
+quitar _ [] = []
+quitar n (x:xs) | n == x = xs
+                | otherwise = x : quitar n xs
