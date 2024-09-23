@@ -159,3 +159,12 @@ quitar :: (Eq t) => t -> [t]-> [t]
 quitar _ [] = []
 quitar n (x:xs) | n == x = xs
                 | otherwise = x : quitar n xs
+
+
+--4 a Mal, tendrìa que sacar dos espacios continuos
+
+sacarBlancosRepetidos :: [Char] -> [Char]
+sacarBlancosRepetidos [x] = [x]
+sacarBlancosRepetidos (x:xs) | x /= ' ' = x : sacarBlancosRepetidos xs
+                             | otherwise = sacarBlancosRepetidos xs
+
