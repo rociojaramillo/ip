@@ -50,6 +50,14 @@ maximo (x:xs) | x > y = maximo (x:xs)
               | otherwise = maximo (y:xs)
 
 
+
+
+
+
+
+
+--hecho en clase
+
 type Texto = [Char]
 type Nombre = Texto
 type Telefono = Texto
@@ -64,3 +72,74 @@ enLosContactos n (x:xs) | n /= (fst x) = enLosContactos n xs
 
 agregarContacto :: Contacto -> ContactosTel -> ContactosTel
 agregarContacto 
+
+
+
+
+
+
+
+
+
+
+
+
+--hechos 23/09
+
+--3 a 
+
+sumatoria :: [Int] -> Int 
+sumatoria [] = 0
+sumatoria [x] = x
+sumatoria (x:xs) = x + sumatoria xs
+
+
+--3 b
+productoria :: [Int] -> Int 
+productoria [] = 0
+productoria [x] = x
+productoria (x:xs) = x * productoria xs
+
+--3 c maximo
+
+--3 d
+sumarN :: Int -> [Int] -> [Int]
+sumarN _ [] = []
+sumarN n [x] = [x + n]
+sumarN n (x:xs) = x + n : sumarN n xs 
+
+--3 f 
+sumarElPrimero :: [Int] -> [Int] 
+sumarElPrimero [] = []
+sumarElPrimero [x] = sumarN x [x]
+sumarElPrimero (x:xs) = sumarN x (x:xs)
+
+--3 g 
+sumarElUltimo :: [Int] -> [Int]
+sumarElUltimo [] = []
+sumarElUltimo [x] = sumarN x [x]
+sumarElUltimo (x:xs) = sumarN (ultimo (x:xs)) (x:xs)
+
+ultimo :: [Int] -> Int 
+ultimo [x] = x
+ultimo (x:xs) = ultimo xs
+
+--3 h
+pares :: [Int] -> [Int] 
+pares [] = []
+pares [x] | esPar x = [x]
+pares (x:xs) | esPar x = x : pares xs
+             | otherwise = pares xs
+
+esPar :: Int -> Bool
+esPar x = mod x 2 == 0 
+
+--3 i  Corregir 
+multiplosDeN :: Int -> [Int] -> [Int]
+multiplosDeN _ [] = []
+multiplosDeN num [x] | esMUltiploDe num x = [x]
+multiplosDeN num (x:xs) | esMUltiploDe num x = x : multiplosDeN num xs
+                        | otherwise = multiplosDeN num xs 
+
+esMUltiploDe :: Int -> Int -> Bool
+esMUltiploDe x y = mod x y == 0 
