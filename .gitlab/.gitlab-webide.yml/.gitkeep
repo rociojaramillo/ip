@@ -1,3 +1,5 @@
 webide:
   terminal:
     enabled: true
+    
+    
