@@ -80,3 +80,5 @@ duracionDelCaminoMasRapido _ _ _ = 10.0 -- Borrar y escribir el código correcto
 -- EJERCICIO 7
 puedoVolverAOrigen :: AgenciaDeViajes -> Ciudad ->  Bool
 puedoVolverAOrigen vuelos origen = True -- Borrar y escribir el código correcto
+
+--codigo 
