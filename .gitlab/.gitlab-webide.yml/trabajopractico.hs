@@ -106,3 +106,4 @@ existeVueloConEscala [] _ _ = False
 existeVueloConEscala ((o, d, _):vuelos) origen destino | o == origen && existeVueloDirecto vuelos d destino = True
                                                        | o == origen && existeVueloConEscala vuelos d destino = True 
                                                        | otherwise = existeVueloConEscala vuelos origen destino
+
