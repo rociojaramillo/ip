@@ -1,3 +1,7 @@
+webide:
+  terminal:
+    enabled: true
+
 module Solucion where
 
 type Ciudad = String
