@@ -1,0 +1,4 @@
+
+webide:
+  terminal:
+    enabled: true
