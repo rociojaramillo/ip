@@ -155,7 +155,7 @@ vueloDirectoMinimo agencia origen destino = vueloDirecto agencia origen destino
 
 --7
 
-
+{-
 puedoVolverAOrigen :: AgenciaDeViajes -> Ciudad -> Bool
 puedoVolverAOrigen [] _ = False
 puedoVolverAOrigen [(a,b,c)] ciu | b == ciu = True
@@ -183,3 +183,59 @@ buscardestino :: Vuelo -> [Ciudad] -> Ciudad
 buscardestino (origen,destino,duracion) [] = destino
 buscardestino (o, d, dur) (c:cs) | d == c = d
                                  | otherwise = buscardestino (o, d, dur) cs  
+
+-}
+
+
+puedoVolverAOrigen :: AgenciaDeViajes -> Ciudad -> Bool
+puedoVolverAOrigen [] c = False
+puedoVolverAOrigen (x:xs) c = puedoVolverAOrigenAux (dejarSoloVuelosOrigen c (x:xs)) (x:xs) c
+
+
+puedoVolverAOrigenAux :: AgenciaDeViajes -> AgenciaDeViajes -> Ciudad -> Bool
+puedoVolverAOrigenAux [] _ _ = False
+puedoVolverAOrigenAux (x:xs) (y:ys) c | hayVueltaDirecta2 (x:xs) (y:ys) = True
+                                      | otherwise = puedoVolverAOrigenAux (sumaEscalas2 (x:xs) (y:ys)) (y:ys) c
+                                                                          
+
+algunoLlega :: Ciudad -> AgenciaDeViajes -> Bool
+algunoLlega c [] = False
+algunoLlega c ((x1,x2,x3):xs) | c == x2 = True
+                              | otherwise = algunoLlega c (xs)                               
+
+
+hayVueltaDirecta :: Vuelo -> AgenciaDeViajes -> Bool
+hayVueltaDirecta _ [] = False
+hayVueltaDirecta (c1,c2,c3) ((x1,x2,x3):xs) | c1 == x2 && c2 == x1 = True
+                                            | otherwise = hayVueltaDirecta (c1,c2,c3) (xs)
+
+hayVueltaDirecta2 :: AgenciaDeViajes -> AgenciaDeViajes -> Bool
+hayVueltaDirecta2 [] _ = False
+hayVueltaDirecta2 (x:xs) (y:ys) | hayVueltaDirecta x (y:ys) = True
+                                | otherwise = hayVueltaDirecta2 (xs) (y:ys)
+
+agregaEscalas :: Vuelo -> AgenciaDeViajes -> AgenciaDeViajes
+agregaEscalas c [] = [] 
+agregaEscalas (c1,c2,c3) ((x1,x2,x3):xs) | c2 == x1 = (x1,x2,x3) : agregaEscalas (c1,c2,c3) (xs)
+                                         | otherwise = agregaEscalas (c1,c2,c3) (xs)
+
+agregaEscalasDeLista :: AgenciaDeViajes -> AgenciaDeViajes -> AgenciaDeViajes
+agregaEscalasDeLista _ [] = []
+agregaEscalasDeLista [] _ = []
+agregaEscalasDeLista ((x1,x2,x3):xs) ((y1,y2,y3):ys) = agregaEscalas (x1,x2,x3) ((y1,y2,y3):ys) ++ agregaEscalasDeLista (xs) ((y1,y2,y3):ys)                                          
+
+
+dejarSoloVuelosOrigen :: Ciudad -> AgenciaDeViajes -> AgenciaDeViajes
+dejarSoloVuelosOrigen o [] = []
+dejarSoloVuelosOrigen o ((x1,x2,x3):xs) | o == x1 = (x1,x2,x3) : dejarSoloVuelosOrigen o (xs)
+                                        | otherwise = dejarSoloVuelosOrigen o (xs)   
+
+sumaEscalas :: Vuelo -> AgenciaDeViajes -> AgenciaDeViajes
+sumaEscalas _ [] = []
+sumaEscalas (c1,c2,c3) ((x1,x2,x3):xs) | c2 == x1 = (c1,x2,c3+x3) : sumaEscalas (c1,c2,c3) (xs)
+                                       | otherwise = sumaEscalas (c1,c2,c3) (xs)
+
+sumaEscalas2 :: AgenciaDeViajes -> AgenciaDeViajes -> AgenciaDeViajes
+sumaEscalas2 [] _ = []
+sumaEscalas2 ((x1,x2,x3):xs) ((y1,y2,y3):ys) = sumaEscalas (x1,x2,x3) ((y1,y2,y3):ys) ++ sumaEscalas2 (xs) ((y1,y2,y3):ys)                                       
+
