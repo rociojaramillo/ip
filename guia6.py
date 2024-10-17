@@ -133,16 +133,16 @@ def viajeeneltiempo2(partida:int) -> str:
 
 #Ejercicio 7. Implementar las funciones del ejercicio 6 utilizando for num in range(i,f,p):. Recordar que la función range para generar una secuencia de números en un rango dado, con un valor inicial i, un valor final f y un paso p. Ver documentación: https://docs.python.org/es/3/library/stdtypes.html#typesseq-range
 
-def viajeeneltiempo2aux(partida:int)-> str:
-    for partida in range(partida,384,20):
-        print("viajo 20 años al pasado, estamos en el año:", partida)
+def viajeeneltiempo2(partida:int) -> str:
+    while partida >=384:
         partida -=20
-#Ejercicio 8. Realizar la ejecución simbólica de los siguientes códigos:
-1. x=5 ; y=7; x = x + y
-2. x=5 ; y=7 ; z=x+y; y = z * 2
-3. x=5 ; y=7 ; x="hora"; y = x * 2
-4. x=False ; res=not(x)
-5. x=False ; x=not(x)
-6. x=True ; y=False ; res=x and y; x = res a
+        if partida >= 384:
+            print ("viajó 20 años al pasado, estamos en el año:", partida)
+        else:
+            print("si viajo más nos pasamos del 384 a.C.")
+
+
+
+
 
 
