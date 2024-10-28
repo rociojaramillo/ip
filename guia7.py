@@ -195,3 +195,130 @@ def cerosenposicionespares2(seq: list[int]) -> list[int]:
 
 # Ejemplo de uso
 print(cerosenposicionespares2([1, 2, 3, 4]))  # Debería imprimir [0, 2, 0, 4]
+
+def vocales(letra:str) -> bool:
+    return (letra == 'a') or (letra=='e') or (letra=='i') or (letra=='o') or (letra=='u')
+
+def borrarvocales(palabra:str) -> str:
+    salida: str= ""
+    for i in range(0,len(palabra)):
+        if (not(vocales(palabra[i]))):
+            salida+= palabra[i]
+    return salida
+
+print(borrarvocales("hola"))
+
+#in los cambios dentro de la funcion no afectan al objeto original
+#out, no necesita un valor inicial
+#inout agarra el valor y lo modifica
+
+def reemplazavocales(s:str) -> str:
+    sin_vocales: str = ""
+    vocales: list[str] = ['a','e','i','o','u']
+    for i in range(0,len(s)):
+        if pertenece(s[i], vocales):
+            sin_vocales += '_'
+        else: 
+            sin_vocales += s[i]
+    return sin_vocales
+
+def pertence(letra:str, lista:list[str]) -> bool:
+    for i in lista:
+        if i == letra:
+            return True
+    return False
+
+print(pertence("o","hla"))
+
+ejemplo = "hola loco"
+reemplazavocales(ejemplo)
+print(ejemplo) #la salida sera "hola loco"
+
+print(reemplazavocales("hola loco")) #la salida sera "hl lc"
+
+#Si en una función te especifican que los parámetros son de tipo in,
+# esto significa que la función debe tratarlos como valores de solo lectura,
+# sin modificar el objeto original. En este caso,
+# la mejor práctica sería no modificar la lista que te pasan como parámetro.
+# Si necesitas retornar una lista con algunos cambios,
+# es preferible que generes una nueva lista y la devuelvas, sin afectar la original.
+
+
+
+#### for i in range(len(lista)) : ITERA SOBRE LOS INDICES
+#### for elem in lista: ITERA SOBRE LOS VALORES DE LISTA, NO SOBRE LOS INDICES
+
+def davuelta_str(s:str) -> str:
+    res: str = ""
+    for i in range(0,(len(s))):
+        res += s[(len(s) - i - 1)]
+    return res
+
+print (davuelta_str("hola"))
+
+# s: str: Este parámetro es un in porque se pasa a la función como un argumento
+# y su valor no se modifica. La función utiliza el valor de s para crear
+# y devolver una nueva cadena, pero s en sí permanece sin cambios.
+
+
+def eliminar_Repetidos (s:str) -> str:
+    res: str = ""
+    for i in range(0,len(s)):
+        if not(pertence(s[i],res)):
+            res += s[i]
+    return res
+
+print (eliminar_Repetidos("hooolaaaaaaa"))
+
+def resultadoMateria (notas:list[int])-> int:
+    for nota in notas:
+        while nota >= 4:
+            if (promedio(notas) >= 7):
+                return 1
+            elif (promedio(notas)>=4) or (promedio(notas)<7):
+                return 2
+        return 3
+
+def promedio(notas:list[int]) -> float:
+    notas_totales:int = 0
+    cant_notas:int = len(notas)
+    for nota in notas:
+        notas_totales += nota
+    return (notas_totales/cant_notas)
+
+print(promedio([9,8,8]))
+print(resultadoMateria([5,5,5]))
+
+def cuentabancaria(historial:list[(str,int)]) -> int:
+    saldototal: int = 0
+    for mov,saldo in historial:
+        if mov == "R":
+            saldototal -= saldo
+        elif mov == "I":
+            saldototal += saldo
+    return saldototal
+
+print(cuentabancaria([("I",2000),("R",20),("R",1000),("I",300)]))
+
+# _________________________ 3_________________________
+
+##### MATRICES
+
+def perteneceacadaunoversion1 (s:list[list[int]],e:int) -> list[bool]:
+    listadebool: list[bool] = []
+    for primera in s:
+        if pertence(e,primera):
+            listadebool.append(True)
+        else:
+            listadebool.append(False)
+    return listadebool
+
+print(perteneceacadaunoversion1([[1,3],[3,3,4],[5,6,2,6]], 2))
+
+#Versión 1 es más flexible (permite len(res) >= len(s)).
+#Versión 2 es más estricta (requiere len(res) == len(s)).
+#La implementación de Versión 2
+#puede cumplir la especificación de Versión 1, pero no al revés.
+
+def es_matriz (s:list[list[int]]) -> list[bool]:
+    
