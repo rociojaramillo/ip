@@ -320,5 +320,54 @@ print(perteneceacadaunoversion1([[1,3],[3,3,4],[5,6,2,6]], 2))
 #La implementación de Versión 2
 #puede cumplir la especificación de Versión 1, pero no al revés.
 
-def es_matriz (s:list[list[int]]) -> list[bool]:
+def es_matriz (matriz:list[list[int]]) -> bool:
+    for fila in range(len(matriz)-1): # esto es porque len(matriz)=3 y el bucle "for in range" itera hasta la longitu -1
+        if len(matriz[fila]) != len(matriz[fila+1]):
+            return False
+    return True
+
+print(es_matriz([[1,2,3],[1,4,3],[1,2,5,5555]]))
+
+def filasordenadas(matriz:list[list[int]]) -> list[bool]:
+    listabool: list[bool] = []
+    for fila in matriz: 
+        if ordenados(fila):
+            listabool.append(True)
+        else:
+            listabool.append(False)
+    return listabool
+# no pongo in range(len) pq entonces necesito usar el índice para acceder a cada fila
+# Al iterar directamente sobre cada fila, evito el acceso con índices como matriz[fila]
+print(filasordenadas([[1,2,33,4],[2,3,4,5],[2,3,45,5]]))
+
+def columnas(matriz:list[list[int]], c:int) -> list[int]:
+    columnac :list[int] = []
+    for fila in matriz:
+        columnac.append(fila[c])
+    return columnac
+
+print(columnas([[1,2,3],[4,5,6],[7,8,9]], 2))
+
+def columnasordenadas(matriz:list[list[int]]) -> list[bool]:
+    listabool:list[bool] = []
+    for i in range(len(matriz[0])):
+            if ordenados(columnas(matriz,i)):
+                listabool.append(True)
+            else:
+                listabool.append(False)
+    return listabool
+
+print(columnasordenadas([[1,2,3],[2,3,4],[1,4,5]]))
+
+def trasponer(matriz:list[list[int]])-> list[list[int]]:
+    nuevamatriz:list[list[int]] = []
+    for i in range(len(matriz[0])):
+        nuevamatriz.append(columnas(matriz,i))
+    return nuevamatriz
+
+print(trasponer([[1,2,3],[4,5,6],[7,8,9]]))
+
+def quienganatateti(matriz:list[list[str]]) -> int:
+    for fila in matriz:
+        if fila[0] 
     
