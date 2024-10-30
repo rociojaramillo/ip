@@ -367,7 +367,94 @@ def trasponer(matriz:list[list[int]])-> list[list[int]]:
 
 print(trasponer([[1,2,3],[4,5,6],[7,8,9]]))
 
-def quienganatateti(matriz:list[list[str]]) -> int:
+def columnastr(matriz:list[list[str]], c:int) -> list[str]:
+    columnac : list[str] = []
     for fila in matriz:
-        if fila[0] 
+        columnac.append(fila[c])
+    return columnac
+
+def quienganatateti(matriz:list[list[str]]) -> int:
+    #verificar filas
+    for fila in matriz:
+        if fila[0] == fila[1] == fila[2] != " ":
+            if fila[0] == "O":
+                return 0
+            elif fila[0] == "X":
+                return 1
+    #verificar columnas
+    for i in range(3):
+        columna : list[str] = columnastr(matriz,i)
+        if columna[0] == columna[1] == columna[2] != " ":
+            if columna[0] == "O":
+                return 0
+            elif columna[0] == "X":
+                return 1
+    #verificar diagonales
+    if matriz[0][0] == matriz[1][1] == matriz[2][2] != " ":
+        if matriz[0][0] == "O":
+            return 0
+        elif matriz[0][0] == "X":
+            return 1
+    if matriz[0][2] == matriz[1][1] == matriz[0][2] != " ":
+        if matriz[0][2] == "O":
+            return 0
+        elif matriz[0][2] == "X":
+            return 1
     
+    #si no hay ganador
+    return 2
+
+print(quienganatateti([["X", "X", "X"], ["X", "O", "O"], ["O", "O", "X"]])) 
+# Debe devolver 1, ya que "X" gana en la primera fila
+print(quienganatateti([["X", "X", "O"], ["O", "X", "X"], ["X", "O", "O"]])) 
+# 2 NO HAY GANADOR
+
+#opcional
+#Opcion 1:
+#import numpy as np
+#m = np.random.random((d, d))1
+#(d, d) representa las dimensiones de una matriz cuadrada.
+#Si d es un número entero, (d, d) indica que la matriz tendrá d filas y d columnas.
+#Por ejemplo, si d = 3, (d, d) indica una matriz de 3x3.
+
+#Opcion 2:
+#import numpy as np
+#m = np.random.randint(i,f, (d, d))2
+#i es el límite inferior (inclusive) de los valores aleatorios.
+#f es el límite superior (exclusive) de los valores aleatorios.
+#(d, d) nuevamente especifica que se generará una matriz de dimensión d x d.
+
+def matriz_d_elevada_a_p(d: int, p: int) -> list[list[int]]:
+    matriz = np.random.randint(1, 10, (d, d))
+    resultado = [[matriz[i, j] for j in range(d)] for i in range(d)] 
+    # Multiplica la matriz consigo misma p-1 veces
+    for _ in range(1, p):
+        nuevo_resultado = [[0] * d for _ in range(d)]
+        for i in range(d):
+            for j in range(d):
+                suma = 0
+                for k in range(d):
+                    suma += resultado[i][k] * matriz[k, j]
+                nuevo_resultado[i][j] = suma
+        resultado = nuevo_resultado
+    
+    return resultado
+
+print(matriz_d_elevada_a_p(3, 2))
+
+# _____________________________ 4____________________________
+# PROGRAMAS INTERACTIVOS USANDO SECUENCUAS
+
+def misestudiantes() -> list[str]:
+    alumnos: list[str] = []
+    while True:
+        mensaje:str = input("ingresa nombre de estudiante ")
+        if mensaje == "" or mensaje == "listo":
+            return alumnos
+        else:
+            alumnos.append(mensaje)
+
+print(misestudiantes())
+
+
+
