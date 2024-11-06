@@ -456,5 +456,21 @@ def misestudiantes() -> list[str]:
 
 print(misestudiantes())
 
+#"A","B","C","D","E","F","G","H","I","J","K"
+# "L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
 
+
+def contraseña() -> str:
+    mensaje: str = input ("ignresa contraseña")
+    if len(mensaje) > 8 and tieneMinMayDig(mensaje) == True:
+        return "Verde"
+    elif len(mensaje) < 5:
+        return "Roja"
+    else: 
+        return "Amarilla"
+    
+def tieneMinMayDig() -> bool:
+    mensaje: str = input ("ingresa contraseña")
+    for c in mensaje:
+        if c 
 
