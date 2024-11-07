@@ -456,21 +456,84 @@ def misestudiantes() -> list[str]:
 
 print(misestudiantes())
 
-#"A","B","C","D","E","F","G","H","I","J","K"
-# "L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+def sube()-> list[(str,int)]:
+    historial: list[tuple[str,int]] = []
+    operacion: str = input("escriba 'c' para cargar, 'd' para descontar, 'x' para terminar: ")
 
+    while operacion != 'x':
+        if operacion == 'c':
+            monto_a_cargar: int = int(input("Ingrese el monto a cargar: "))
+            historial.append(('c',monto_a_cargar))
 
-def contraseña() -> str:
-    mensaje: str = input ("ignresa contraseña")
-    if len(mensaje) > 8 and tieneMinMayDig(mensaje) == True:
-        return "Verde"
-    elif len(mensaje) < 5:
-        return "Roja"
-    else: 
-        return "Amarilla"
+        elif operacion == 'd':
+            print("ingrese el monto a descontar")
+            monto_a_descontar: int = int(input("Ingrese el monto a descontar: "))
+            historial.append(('d', monto_a_descontar))
+        # Pedir la operación nuevamente
+        operacion = input("Escriba 'c' para cargar, 'd' para descontar, 'x' para terminar: ")
+
+    return historial
     
-def tieneMinMayDig() -> bool:
-    mensaje: str = input ("ingresa contraseña")
-    for c in mensaje:
-        if c 
+print(sube())
+
+# def juego7ymedio() -> list[int]:
+#     puntajefinal: float = 0.0
+#     historial: list[int] = []
+#     mensaje:str = input("Jugando, escriba 'plantarme' para parar, 'seguir' para continuar")
+
+#     while mensaje == "seguir":
+#    # generar un num aleatorio entr 1 y 12, excluyendo 8 y 9
+#         numero: int = randint(1,12)
+#         while pertence(numero, [8,9]):
+#             numero = randint(1,12)
+#     # agrego al historial
+#         historial.append(numero)
+#     # sumar el puntaje adecuado
+#         if numero >= 10:
+#             puntajefinal += 0.5
+#         else:
+#             puntajefinal += numero
+#     # preguntar al usuario si quiere seguir jugando
+#         mensaje = input("¿seguir jugando?")
+
+#     if puntajefinal <= 7.5 :
+#         print("¡ganaste!")
+#         return historial
+#     else: 
+#         print("perdiste:(")
+#         return historial
+
+# print(juego7ymedio())
+
+
+# def contraseña() -> str:
+#     mensaje: str = input ("ingresa contraseña")
+#     if len(mensaje) > 8 and esmayuscula(mensaje) and esminuscula(mensaje) and tienedigitos(mensaje):
+#         return "Verde"
+#     elif len(mensaje) < 5:
+#         return "Roja"
+#     else: 
+#         return "Amarilla"
+
+# def esmayuscula(mensaje:str) -> bool:
+#     for c in mensaje:
+#         if c >= 'A' and c <= 'Z':
+#             return True
+#     return False
+
+# def esminuscula(mensaje:str) -> bool:
+#     for c in mensaje:
+#         if c >= 'a' and c <= 'z':
+#             return True
+#     return False
+
+# def tienedigitos(mensaje:str) -> bool:
+#     for c in mensaje:
+#         if c >= '0' and c <= '9':
+#             return True
+#     return False
+
+# print(contraseña())
+
+
 
