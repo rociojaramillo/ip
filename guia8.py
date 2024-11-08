@@ -254,9 +254,11 @@ colaej10.put(1)
 colaej10.put(23)
 colaej10.put(43)
 colaej10.put(3)
-colaej10.put(2)
+
 
 print(buscar_el_maximoCOLA(colaej10))
 #verifico que la cola conserva sus elementos originales
 while not colaej10.empty():
     print(colaej10.get())
+
+
