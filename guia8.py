@@ -5,6 +5,7 @@ from random import randint
 from random import choice
 import numpy as np
 from queue import LifoQueue as Pila
+from queue import Queue as Cola
 
 #____________________PILAS
 #1
@@ -260,5 +261,111 @@ print(buscar_el_maximoCOLA(colaej10))
 #verifico que la cola conserva sus elementos originales
 while not colaej10.empty():
     print(colaej10.get())
+
+
+## 11 
+
+def buscar_nota_minima (c:Cola[str, int])-> int :
+    minimo: int = 10
+    lista_de_notas: list[str, int] = []
+    while not c.empty():
+        elem = c.get()
+        lista_de_notas.append(elem)
+        for nombre,nota in lista_de_notas:
+            if nota <= minimo:
+                minimo = nota
+            else:
+                minimo = minimo
+
+    return minimo
+
+colaej11 = Cola()
+colaej11.put(["rocio",10])
+colaej11.put(["ana",2])
+colaej11.put(["ajjsj",4])
+
+#print(buscar_nota_minima(colaej11))
+
+#while not colaej11.empty():
+#    print(colaej11.get())
+
+
+## 12
+
+def intercalarCOLA (c1:Cola[str], c2: Cola[str])-> Cola[str]:
+    contenido = Cola()
+    nuevacola = Cola()
+    while not c1.empty() or not c2.empty():
+        if not c1.empty():
+            contenido.put(c1.get())
+        if not c2.empty():
+            contenido.put(c2.get())
+    return contenido
+
+colaej12ejem1 = Cola()
+colaej12ejem1.put("a")
+colaej12ejem1.put("b")
+colaej12ejem1.put("c")
+
+colaej12ejem2 = Cola()
+colaej12ejem2.put("1")
+colaej12ejem2.put("2")
+colaej12ejem2.put("3")
+
+#resultado = intercalarCOLA(colaej12ejem1, colaej12ejem2)
+#while not resultado.empty():
+#    print(resultado.get())
+
+## 13 mirar de nuevo!!1
+
+def armar_secuencia_de_bingo()-> Cola[str]:
+    nuevaCola = Cola()
+    longitudActual : int = 0
+    while longitudActual < 100:
+        numero: int = randint(0,99)
+        nuevaCola.put(numero)
+        longitudActual += 1
+    
+    return nuevaCola
+
+#colaej13a = Cola()
+
+#print(armar_secuencia_de_bingo(colaej13a))
+
+## preguntar
+# def armar_secuencia_de_bingo(carton:list[int],bolillero: Cola[int])-> int:
+
+
+## 14
+
+
+def n_pacientes_urgentes(c: Cola[int,str,str]) -> int:
+    cantidadDeUrgencias : int = 0
+    listaConPacientes : List[(int,str,str)] = []
+    while not c.empty():
+        elem = c.get()
+        listaConPacientes.append(elem)
+
+    for urgencia, nombre, especialidad in listaConPacientes:
+        if urgencia >= 0 and urgencia <= 3:
+            cantidadDeUrgencias += 1
+        else:
+            cantidadDeUrgencias = cantidadDeUrgencias
+    
+    #vuelvo a poner todos los elementos a la lista original 
+    for i in range(len(listaConPacientes)-1,-1,-1):
+        c.put(listaConPacientes[i])
+    
+    return cantidadDeUrgencias
+
+
+pacientes = Cola()
+pacientes.put((10,"rocio","medico"))
+pacientes.put((1,"ana","consulta"))
+pacientes.put((0,"aaa","urgencia"))
+pacientes.put((8,"bbb","consulta"))
+
+print(n_pacientes_urgentes(pacientes))
+
 
 
