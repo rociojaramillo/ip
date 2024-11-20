@@ -3,9 +3,10 @@ from typing import Dict
 from typing import Tuple
 from random import randint
 from random import choice
-#import numpy as np
+import numpy as np
 from queue import LifoQueue as Pila
 from queue import Queue as Cola
+import math 
 
 ## ejercicio 1
 
@@ -45,12 +46,96 @@ def aplanarlistadenum (numeros:list[int]) -> list[int]:
         while num >= 10:
             elem : int = num % 10 
             aplanada.append(elem)
-            num = num / 10 
+            num = math.trunc(num / 10)
         
         if num < 10:
+
             aplanada.append(num)
 
     return aplanada
+
+def cantidad_de_digitos_impares(numeros:list[int]) -> int:
+    nuevalista: list[int] = aplanarlistadenum(numeros)
+    contador: int = 0
+    for num in nuevalista:
+        if not(espar(num)):
+            contador += 1
+        else:
+            contador = contador
+    return contador
+
+print(cantidad_de_digitos_impares([57, 2383, 812, 246]))
+
+## 3
+#(id_carpeta, numero_paginas)
+
+def reordenar_cola_primero_numerosas(carpetas:Cola[tuple[str,int]], umbral: int) -> Cola[tuple[str,int]]:
+    res= Cola()
+    listatemporal: list[(str,int)] = []
+
+    # agrego los elementos de la cola a una lista temporal
+
+    while not (carpetas.empty()):
+        listatemporal.append(carpetas.get())
+
+    # agrego a res los elementos mayores que umbral
+
+    for carpeta, num in listatemporal:
+        elem = (carpeta,num)
+        if num >= umbral:
+            res.put(elem)
+    
+    # agrego el resto a res, en el orden que estaba
+
+    for carpeta, num in listatemporal:
+        if num < umbral:
+            res.put((carpeta, num))
+
+    return res
         
-print(aplanarlistadenum([1,2,33,4,5]))
+ejercicio3 = Cola()
+ejercicio3.put(("carpeta1",45))
+ejercicio3.put(("carpeta2",25))
+ejercicio3.put(("carpeta3",50))
+
+resultado = reordenar_cola_primero_numerosas(ejercicio3, 49)
+
+# Imprimir la cola resultante
+while not resultado.empty():
+    print(resultado.get())
+
+## 4
+
+def obtener_columnas(matriz:list[list[int]], num:int) -> list[int]:
+    columna :list[int] = []
+    for fila in matriz: 
+        columna.append(fila[num])
+    return columna
+
+def maximo(columna: list[int]) -> int:
+    maximo : int = 0
+    for j in columna:
+        if maximo <= j:
+            maximo = j
+        else:
+            maximo = maximo
+
+    return maximo
+
+def matriz_cuasi_decreciente(matriz:list[list[int]]) -> bool:
+    if len(matriz) == 0 or len(matriz[0]) == 0:
+        return False
+    
+    num_columnas: int = len(matriz)
+    for j in range(num_columnas -1):
+        max_actual = maximo(obtener_columnas(matriz,j))
+        max_siguiente = maximo(obtener_columnas(matriz, j+1))
+        if max_actual <= max_siguiente:
+            return False
+        
+    return True
+
+
+print(matriz_cuasi_decreciente([[1,2,1],[6,5,4]]))
+
 
